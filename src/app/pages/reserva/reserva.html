@@ -1,0 +1,127 @@
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h2 class="text-center mb-4">Reserva de Mesa</h2>
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label" for="reserva-nombre">Nombre</label>
+                                <input
+                                    id="reserva-nombre"
+                                    type="text"
+                                    class="form-control"
+                                    placeholder="Ej: Diego Perez"
+                                    [(ngModel)]="nombre"
+                                    name="reservaNombre">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="reserva-telefono">Teléfono</label>
+                                <input
+                                    id="reserva-telefono"
+                                    type="text"
+                                    class="form-control"
+                                    placeholder="Ej: 999 888 777"
+                                    [(ngModel)]="telefono"
+                                    name="reservaTelefono">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="reserva-fecha">Fecha</label>
+                                <input
+                                    id="reserva-fecha"
+                                    type="date"
+                                    class="form-control"
+                                    [(ngModel)]="fecha"
+                                    name="reservaFecha">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="reserva-hora">Hora</label>
+                                <input
+                                    id="reserva-hora"
+                                    type="time"
+                                    class="form-control"
+                                    [(ngModel)]="hora"
+                                    name="reservaHora">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="reserva-personas">Personas</label>
+                                <select
+                                    id="reserva-personas"
+                                    class="form-select"
+                                    [(ngModel)]="personas"
+                                    name="reservaPersonas">
+                                    <option [ngValue]="1">1</option>
+                                    <option [ngValue]="2">2</option>
+                                    <option [ngValue]="3">3</option>
+                                    <option [ngValue]="4">4</option>
+                                    <option [ngValue]="5">5</option>
+                                    <option [ngValue]="6">6</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" for="reserva-notas">Notas</label>
+                                <textarea
+                                    id="reserva-notas"
+                                    rows="3"
+                                    class="form-control"
+                                    placeholder="Ej: mesa cerca a la ventana"
+                                    [(ngModel)]="notas"
+                                    name="reservaNotas"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-light border mt-3" *ngIf="!formularioValido">
+                            Completa todos los campos obligatorios para confirmar la reserva.
+                        </div>
+
+                        <div *ngIf="reservaError" class="alert alert-warning mt-3 mb-0">
+                            {{ reservaError }}
+                        </div>
+
+                        <div *ngIf="reservaGuardada" class="alert alert-success mt-3 mb-0">
+                            Reserva registrada correctamente.
+                        </div>
+
+                        <div class="d-flex justify-content-end mt-3">
+                            <button
+                                class="btn btn-warning"
+                                [disabled]="!formularioValido"
+                                data-bs-toggle="modal"
+                                data-bs-target="#reservaModal"
+                                (click)="generarResumen()">
+                                Confirmar reserva
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="modal fade" id="reservaModal" tabindex="-1" aria-labelledby="reservaModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="reservaModalLabel">Reserva registrada</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <pre class="resumen-texto mb-0">
+{{ resumenReserva }}
+                </pre>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <button
+                    type="button"
+                    class="btn btn-warning"
+                    data-bs-dismiss="modal"
+                    (click)="registrarReserva()">
+                    Registrar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

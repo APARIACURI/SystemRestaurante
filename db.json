@@ -1,0 +1,579 @@
+{
+  "platos": [
+    {
+      "id": 1,
+      "nombre": "Pollo a la Plancha",
+      "precio": 15,
+      "imagen": "assets/img/polloPlancha.png"
+    },
+    {
+      "id": 2,
+      "nombre": "Estofado de Res",
+      "precio": 17,
+      "imagen": "assets/img/EstofadoDeRez.png"
+    },
+    {
+      "id": 3,
+      "nombre": "Lomo Saltado",
+      "precio": 18,
+      "imagen": "assets/img/LomoSaltado.png"
+    },
+    {
+      "id": 4,
+      "nombre": "Ají de Gallina",
+      "precio": 16,
+      "imagen": "assets/img/AjidePollo.png"
+    },
+    {
+      "id": 5,
+      "nombre": "Trucha Frita",
+      "precio": 18,
+      "imagen": "assets/img/TruchaFrita.png"
+    },
+    {
+      "id": 6,
+      "nombre": "Arroz con Pollo",
+      "precio": 15,
+      "imagen": "assets/img/ArrozConPollo.png"
+    }
+  ],
+  "reservas": [
+    {
+      "id": 1,
+      "nombre": "Lucia Ramos",
+      "hora": "12:30",
+      "personas": 2,
+      "confirmada": false
+    },
+    {
+      "id": 2,
+      "nombre": "Carlos Rivera",
+      "hora": "13:15",
+      "personas": 4,
+      "confirmada": false
+    },
+    {
+      "id": 3,
+      "nombre": "Mariana Soto",
+      "hora": "14:00",
+      "personas": 3,
+      "confirmada": true
+    },
+    {
+      "nombre": "eduerado",
+      "hora": "20:54",
+      "personas": 2,
+      "confirmada": false,
+      "id": 4
+    }
+  ],
+  "pedidos": [
+    {
+      "id": 101,
+      "cliente": "Mesa 4",
+      "detalle": "2 Lomos, 1 limonada",
+      "total": 54,
+      "estado": "pendiente"
+    },
+    {
+      "id": 102,
+      "cliente": "Delivery",
+      "detalle": "1 Ají de gallina",
+      "total": 16,
+      "estado": "pendiente"
+    },
+    {
+      "cliente": "casimiro (Mesa 6)",
+      "detalle": "Ají de Gallina - S/ 16.00",
+      "total": 16,
+      "estado": "listo",
+      "mesa": "6",
+      "metodoPago": "tarjeta",
+      "incluyeBebida": true,
+      "bebidaTipo": "chicha",
+      "bebidaCantidad": 1,
+      "id": 103
+    },
+    {
+      "cliente": "Diego B (Mesa 7)",
+      "detalle": "Ají de Gallina - S/ 16.00",
+      "total": 16,
+      "estado": "listo",
+      "mesa": "7",
+      "metodoPago": "yape",
+      "incluyeBebida": true,
+      "bebidaTipo": "",
+      "bebidaCantidad": 1,
+      "id": 104
+    },
+    {
+      "cliente": "Carlos (Tel: 99999999)",
+      "detalle": "quiero pollo",
+      "total": 23,
+      "estado": "listo",
+      "id": 105
+    },
+    {
+      "cliente": "Diego Bardalez Prueba (Mesa 1)",
+      "detalle": "Pollo a la Plancha - S/ 15.00, Estofado de Res - S/ 17.00",
+      "total": 32,
+      "estado": "listo",
+      "mesa": "1",
+      "metodoPago": "tarjeta",
+      "incluyeBebida": true,
+      "bebidaTipo": "chicha",
+      "bebidaCantidad": 1,
+      "id": 106
+    },
+    {
+      "cliente": "diego  (Mesa 3)",
+      "detalle": "Pollo a la Plancha - S/ 15.00",
+      "total": 15,
+      "estado": "listo",
+      "mesa": "3",
+      "metodoPago": "efectivo",
+      "incluyeBebida": true,
+      "bebidaTipo": "chicha",
+      "bebidaCantidad": 2,
+      "id": 107
+    },
+    {
+      "cliente": "Diego (Mesa 1)",
+      "detalle": "1 x Pollo a la Plancha - S/ 15.00",
+      "total": 15,
+      "estado": "listo",
+      "mesa": "1",
+      "metodoPago": "tarjeta",
+      "incluyeBebida": false,
+      "bebidaTipo": "",
+      "bebidaCantidad": 0,
+      "items": [
+        {
+          "platoId": 1,
+          "nombre": "Pollo a la Plancha",
+          "cantidad": 1,
+          "precioUnitario": 15
+        }
+      ],
+      "id": 108
+    }
+  ],
+  "mesas": [
+    {
+      "id": 1,
+      "numero": "1",
+      "capacidad": 2,
+      "estado": "ocupada"
+    },
+    {
+      "id": 2,
+      "numero": "2",
+      "capacidad": 4,
+      "estado": "libre"
+    },
+    {
+      "id": 3,
+      "numero": "3",
+      "capacidad": 4,
+      "estado": "libre"
+    },
+    {
+      "id": 4,
+      "numero": "4",
+      "capacidad": 6,
+      "estado": "ocupada"
+    },
+    {
+      "id": 5,
+      "numero": "5",
+      "capacidad": 2,
+      "estado": "libre"
+    },
+    {
+      "id": 6,
+      "numero": "6",
+      "capacidad": 6,
+      "estado": "ocupada"
+    },
+    {
+      "id": 7,
+      "numero": "7",
+      "capacidad": 4,
+      "estado": "libre"
+    },
+    {
+      "id": 8,
+      "numero": "8",
+      "capacidad": 8,
+      "estado": "ocupada"
+    },
+    {
+      "id": 9,
+      "numero": "9",
+      "capacidad": 4,
+      "estado": "libre"
+    }
+  ],
+  "insumos": [
+    {
+      "id": 1,
+      "nombre": "Pollo",
+      "categoria": "Proteinas",
+      "unidad": "kg",
+      "stockActual": 7.75,
+      "stockMinimo": 6,
+      "costoUnitario": 13.5,
+      "activo": true
+    },
+    {
+      "id": 2,
+      "nombre": "Arroz",
+      "categoria": "Granos",
+      "unidad": "kg",
+      "stockActual": 22,
+      "stockMinimo": 10,
+      "costoUnitario": 4.2,
+      "activo": true
+    },
+    {
+      "id": 3,
+      "nombre": "Aceite vegetal",
+      "categoria": "Despensa",
+      "unidad": "litros",
+      "stockActual": 4.97,
+      "stockMinimo": 8,
+      "costoUnitario": 9.8,
+      "activo": true
+    },
+    {
+      "id": 4,
+      "nombre": "Tomate",
+      "categoria": "Verduras",
+      "unidad": "kg",
+      "stockActual": 3.92,
+      "stockMinimo": 7,
+      "costoUnitario": 3.5,
+      "activo": true
+    },
+    {
+      "id": 5,
+      "nombre": "Carne de res",
+      "categoria": "Proteinas",
+      "unidad": "kg",
+      "stockActual": 6,
+      "stockMinimo": 4,
+      "costoUnitario": 18,
+      "activo": true
+    },
+    {
+      "id": 6,
+      "nombre": "Trucha",
+      "categoria": "Pescados",
+      "unidad": "kg",
+      "stockActual": 3,
+      "stockMinimo": 3,
+      "costoUnitario": 22,
+      "activo": true
+    },
+    {
+      "id": 7,
+      "nombre": "Aji amarillo",
+      "categoria": "Despensa",
+      "unidad": "kg",
+      "stockActual": 2.5,
+      "stockMinimo": 3,
+      "costoUnitario": 11.5,
+      "activo": true
+    },
+    {
+      "nombre": "cebolla",
+      "categoria": "Despensa",
+      "unidad": "und",
+      "stockActual": 1,
+      "stockMinimo": 5,
+      "costoUnitario": 20,
+      "activo": true,
+      "id": 8
+    },
+    {
+      "nombre": "CACA",
+      "categoria": "Proteinas",
+      "unidad": "kg",
+      "stockActual": 0,
+      "stockMinimo": 20,
+      "costoUnitario": 20,
+      "activo": true,
+      "id": 9
+    }
+  ],
+  "recetas": [
+    {
+      "id": 1,
+      "platoId": 1,
+      "nombrePlato": "Pollo a la Plancha",
+      "insumos": [
+        {
+          "insumoId": 1,
+          "cantidad": 0.25
+        },
+        {
+          "insumoId": 3,
+          "cantidad": 0.03
+        },
+        {
+          "insumoId": 4,
+          "cantidad": 0.08
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "platoId": 2,
+      "nombrePlato": "Estofado de Res",
+      "insumos": [
+        {
+          "insumoId": 5,
+          "cantidad": 0.28
+        },
+        {
+          "insumoId": 2,
+          "cantidad": 0.12
+        },
+        {
+          "insumoId": 3,
+          "cantidad": 0.03
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "platoId": 3,
+      "nombrePlato": "Lomo Saltado",
+      "insumos": [
+        {
+          "insumoId": 5,
+          "cantidad": 0.24
+        },
+        {
+          "insumoId": 4,
+          "cantidad": 0.12
+        },
+        {
+          "insumoId": 3,
+          "cantidad": 0.03
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "platoId": 4,
+      "nombrePlato": "Ají de Gallina",
+      "insumos": [
+        {
+          "insumoId": 1,
+          "cantidad": 0.2
+        },
+        {
+          "insumoId": 7,
+          "cantidad": 0.05
+        },
+        {
+          "insumoId": 2,
+          "cantidad": 0.1
+        },
+        {
+          "insumoId": 9,
+          "cantidad": 20
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "platoId": 5,
+      "nombrePlato": "Trucha Frita",
+      "insumos": [
+        {
+          "insumoId": 6,
+          "cantidad": 0.3
+        },
+        {
+          "insumoId": 3,
+          "cantidad": 0.04
+        },
+        {
+          "insumoId": 4,
+          "cantidad": 0.08
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "platoId": 6,
+      "nombrePlato": "Arroz con Pollo",
+      "insumos": [
+        {
+          "insumoId": 1,
+          "cantidad": 0.22
+        },
+        {
+          "insumoId": 2,
+          "cantidad": 0.16
+        },
+        {
+          "insumoId": 3,
+          "cantidad": 0.03
+        }
+      ]
+    }
+  ],
+  "movimientos": [
+    {
+      "id": 1,
+      "insumoId": 1,
+      "tipo": "salida",
+      "cantidad": 2,
+      "responsable": "Cocina",
+      "fecha": "2026-02-17",
+      "nota": "Preparacion menu del dia"
+    },
+    {
+      "id": 2,
+      "insumoId": 3,
+      "tipo": "ingreso",
+      "cantidad": 4,
+      "responsable": "Compras",
+      "fecha": "2026-02-18",
+      "nota": "Reposicion semanal"
+    },
+    {
+      "insumoId": 1,
+      "tipo": "salida",
+      "cantidad": 0.25,
+      "responsable": "Sistema (pedido)",
+      "fecha": "2026-02-17",
+      "nota": "Descuento automatico por pedido #108",
+      "id": 3
+    },
+    {
+      "insumoId": 3,
+      "tipo": "salida",
+      "cantidad": 0.03,
+      "responsable": "Sistema (pedido)",
+      "fecha": "2026-02-17",
+      "nota": "Descuento automatico por pedido #108",
+      "id": 4
+    },
+    {
+      "insumoId": 4,
+      "tipo": "salida",
+      "cantidad": 0.08,
+      "responsable": "Sistema (pedido)",
+      "fecha": "2026-02-17",
+      "nota": "Descuento automatico por pedido #108",
+      "id": 5
+    }
+  ],
+  "ordenesCompra": [
+    {
+      "id": 1,
+      "fecha": "2026-02-18",
+      "estado": "sugerida",
+      "totalEstimado": 107.8,
+      "items": [
+        {
+          "insumoId": 3,
+          "nombre": "Aceite vegetal",
+          "cantidad": 11,
+          "unidad": "litros",
+          "costoEstimado": 107.8
+        }
+      ]
+    },
+    {
+      "fecha": "2026-02-17",
+      "estado": "sugerida",
+      "totalEstimado": 249.62,
+      "items": [
+        {
+          "insumoId": 3,
+          "nombre": "Aceite vegetal",
+          "cantidad": 11.030000000000001,
+          "unidad": "litros",
+          "costoEstimado": 108.09
+        },
+        {
+          "insumoId": 7,
+          "nombre": "Aji amarillo",
+          "cantidad": 3.5,
+          "unidad": "kg",
+          "costoEstimado": 40.25
+        },
+        {
+          "insumoId": 4,
+          "nombre": "Tomate",
+          "cantidad": 10.08,
+          "unidad": "kg",
+          "costoEstimado": 35.28
+        },
+        {
+          "insumoId": 6,
+          "nombre": "Trucha",
+          "cantidad": 3,
+          "unidad": "kg",
+          "costoEstimado": 66
+        }
+      ],
+      "id": 2
+    },
+    {
+      "fecha": "2026-02-19",
+      "estado": "sugerida",
+      "totalEstimado": 1229.62,
+      "items": [
+        {
+          "insumoId": 3,
+          "nombre": "Aceite vegetal",
+          "cantidad": 11.030000000000001,
+          "unidad": "litros",
+          "costoEstimado": 108.09
+        },
+        {
+          "insumoId": 7,
+          "nombre": "Aji amarillo",
+          "cantidad": 3.5,
+          "unidad": "kg",
+          "costoEstimado": 40.25
+        },
+        {
+          "insumoId": 9,
+          "nombre": "CACA",
+          "cantidad": 40,
+          "unidad": "kg",
+          "costoEstimado": 800
+        },
+        {
+          "insumoId": 8,
+          "nombre": "cebolla",
+          "cantidad": 9,
+          "unidad": "und",
+          "costoEstimado": 180
+        },
+        {
+          "insumoId": 4,
+          "nombre": "Tomate",
+          "cantidad": 10.08,
+          "unidad": "kg",
+          "costoEstimado": 35.28
+        },
+        {
+          "insumoId": 6,
+          "nombre": "Trucha",
+          "cantidad": 3,
+          "unidad": "kg",
+          "costoEstimado": 66
+        }
+      ],
+      "id": 3
+    }
+  ]
+}

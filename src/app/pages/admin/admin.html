@@ -1,0 +1,559 @@
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-4">
+            {{ isAuthenticated ? 'Dashboard Administrativo' : 'Login Administrativo' }}
+        </h2>
+
+        <div class="row justify-content-center" *ngIf="!isAuthenticated">
+            <div class="col-lg-5">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <h3 class="h6 mb-3">Acceso del personal</h3>
+                        <label class="form-label" for="admin-usuario">Usuario</label>
+                        <input
+                            id="admin-usuario"
+                            type="text"
+                            class="form-control"
+                            placeholder="admin"
+                            [(ngModel)]="usuario"
+                            name="adminUsuario">
+
+                        <label class="form-label mt-3" for="admin-clave">Contraseña</label>
+                        <input
+                            id="admin-clave"
+                            type="password"
+                            class="form-control"
+                            placeholder="1234"
+                            [(ngModel)]="clave"
+                            name="adminClave">
+
+                        <div *ngIf="loginError" class="alert alert-danger mt-3 mb-0">
+                            {{ loginError }}
+                        </div>
+
+                        <button class="btn btn-warning w-100 mt-3" (click)="login()">
+                            Ingresar
+                        </button>
+                    </div>
+                </div>
+                <p class="text-center text-muted small mt-3 mb-0">
+                    Demo: usuario <strong>admin</strong> / clave <strong>1234</strong>
+                </p>
+            </div>
+        </div>
+
+        <div *ngIf="isAuthenticated">
+            <div class="admin-layout">
+                <aside class="admin-sidebar">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body">
+                            <h3 class="h6 mb-3">Panel</h3>
+                            <div class="list-group">
+                                <a class="list-group-item list-group-item-action active" href="#dashboard">
+                                    Dashboard
+                                </a>
+                                <a class="list-group-item list-group-item-action" href="#carta-admin">
+                                    Gestión de carta
+                                </a>
+                                <a class="list-group-item list-group-item-action" href="#acciones">
+                                    Operaciones
+                                </a>
+                                <a class="list-group-item list-group-item-action" href="#reportes">
+                                    Reportes
+                                </a>
+                                <a
+                                    class="list-group-item list-group-item-action"
+                                    [href]="inventarioReactUrl"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    Inventario y abastecimiento (React)
+                                </a>
+                            </div>
+                            <p class="text-muted small mt-3 mb-0">
+                                Módulos clave para la administración del restaurante.
+                            </p>
+                        </div>
+                    </div>
+                </aside>
+
+                <main class="admin-main">
+                    <div class="admin-header">
+                        <div>
+                            <h3 class="mb-1">Resumen del día</h3>
+                            <p class="text-muted mb-0">Bienvenido, administrador del restaurante.</p>
+                        </div>
+                        <button class="btn btn-outline-secondary btn-sm" (click)="logout()">
+                            Cerrar sesión
+                        </button>
+                    </div>
+
+                    <section id="dashboard" class="admin-section">
+                        <div class="row g-3">
+                            <div class="col-md-6 col-xl-3">
+                                <div class="card shadow-sm border-0">
+                                    <div class="card-body">
+                                        <p class="text-muted mb-1">Ventas hoy</p>
+                                        <h4 class="mb-0">{{ ventasHoy | currency:'PEN':'symbol':'1.0-0' }}</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-xl-3">
+                                <div class="card shadow-sm border-0">
+                                    <div class="card-body">
+                                        <p class="text-muted mb-1">Pedidos pendientes</p>
+                                        <h4 class="mb-0">{{ pedidosPendientes }}</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-xl-3">
+                                <div class="card shadow-sm border-0">
+                                    <div class="card-body">
+                                        <p class="text-muted mb-1">Reservas hoy</p>
+                                        <h4 class="mb-0">{{ reservasHoy }}</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-xl-3">
+                                <div class="card shadow-sm border-0">
+                                    <div class="card-body">
+                                        <p class="text-muted mb-1">Mesas ocupadas</p>
+                                        <h4 class="mb-0">{{ mesasOcupadas }}</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-xl-3">
+                                <div class="card shadow-sm border-0">
+                                    <div class="card-body">
+                                        <p class="text-muted mb-1">Ticket promedio</p>
+                                        <h4 class="mb-0">{{ ticketPromedio | currency:'PEN':'symbol':'1.2-2' }}</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-4 mt-1">
+                            <div class="col-lg-7">
+                                <div class="card shadow-sm border-0 h-100" id="reportes">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <h3 class="h6 mb-0">Ventas por día</h3>
+                                            <span class="text-muted small">Última semana</span>
+                                        </div>
+                                        <div class="admin-chart">
+                                            <div class="admin-chart-bar" *ngFor="let venta of ventasDiarias">
+                                                <div
+                                                    class="admin-chart-fill"
+                                                    [style.height.px]="obtenerAlturaBarra(venta.total)"></div>
+                                                <span class="admin-chart-label">{{ venta.dia }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="card shadow-sm border-0 h-100" id="acciones">
+                                    <div class="card-body">
+                                        <h3 class="h6 mb-3">Operaciones rápidas</h3>
+                                    <div class="list-group">
+                                            <button
+                                                type="button"
+                                                class="list-group-item list-group-item-action"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#pedidoTelefonicoModal">
+                                                Registrar pedido telefónico
+                                            </button>
+                                            <button
+                                                type="button"
+                                                class="list-group-item list-group-item-action"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#reservasModal">
+                                                Confirmar reservas de hoy
+                                            </button>
+                                            <button
+                                                type="button"
+                                                class="list-group-item list-group-item-action"
+                                                (click)="irAGestionCarta()">
+                                                Actualizar disponibilidad de platos
+                                            </button>
+                                            <button
+                                                type="button"
+                                                class="list-group-item list-group-item-action"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#pedidosPendientesModal">
+                                                Revisar pedidos pendientes
+                                            </button>
+                                            <button
+                                                type="button"
+                                                class="list-group-item list-group-item-action"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#mesasModal">
+                                                Gestionar mesas ocupadas
+                                            </button>
+                                            <a
+                                                class="list-group-item list-group-item-action"
+                                                [href]="inventarioReactUrl"
+                                                target="_blank"
+                                                rel="noopener noreferrer">
+                                                Abrir inventario y abastecimiento (React)
+                                            </a>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="carta-admin" class="admin-section">
+                        <div class="row g-4">
+                            <div class="col-lg-7">
+                                <div class="card shadow-sm border-0">
+                                    <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h3 class="h6 mb-0">Platos registrados (REST)</h3>
+                                        <button class="btn btn-outline-secondary btn-sm" (click)="cargarPlatos()">
+                                            Actualizar
+                                        </button>
+                                    </div>
+
+                                    <div *ngIf="platosCargando" class="d-flex align-items-center gap-2">
+                                        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                                        <span>Cargando platos...</span>
+                                    </div>
+
+                                    <div *ngIf="!platosCargando && platosError" class="alert alert-warning border mb-0">
+                                        {{ platosError }}
+                                        <div class="mt-2">
+                                            <button class="btn btn-sm btn-outline-dark" (click)="cargarPlatos()">
+                                                Reintentar
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div *ngIf="!platosCargando && !platosError && platos.length === 0" class="alert alert-light border mb-0">
+                                        No hay platos registrados.
+                                    </div>
+
+                                    <div class="table-responsive" *ngIf="!platosCargando && !platosError && platos.length > 0">
+                                        <table class="table table-striped align-middle mb-0">
+                                            <thead>
+                                                <tr>
+                                                        <th>ID</th>
+                                                        <th>Nombre</th>
+                                                        <th>Precio</th>
+                                                        <th class="text-end">Acciones</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr *ngFor="let plato of platos">
+                                                        <td>{{ plato.id }}</td>
+                                                        <td>{{ plato.nombre | uppercase }}</td>
+                                                        <td>{{ plato.precio | currency:'PEN':'symbol':'1.2-2' }}</td>
+                                                        <td class="text-end">
+                                                            <div class="btn-group btn-group-sm" role="group">
+                                                                <button class="btn btn-outline-primary" (click)="prepararEdicion(plato)">
+                                                                    Editar
+                                                                </button>
+                                                                <button class="btn btn-outline-danger" (click)="eliminarPlato(plato.id)">
+                                                                    Eliminar
+                                                                </button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-5">
+                                <div class="card shadow-sm border-0">
+                                    <div class="card-body">
+                                        <h3 class="h6 mb-3">{{ formId ? 'Editar plato (REST)' : 'Crear plato (REST)' }}</h3>
+                                        <label class="form-label" for="admin-plato-nombre">Nombre</label>
+                                        <input
+                                            id="admin-plato-nombre"
+                                            type="text"
+                                            class="form-control"
+                                            placeholder="Ej: Tallarines verdes"
+                                            [(ngModel)]="formNombre"
+                                            name="adminPlatoNombre">
+
+                                        <label class="form-label mt-3" for="admin-plato-precio">Precio</label>
+                                        <input
+                                            id="admin-plato-precio"
+                                            type="number"
+                                            class="form-control"
+                                            placeholder="Ej: 14.5"
+                                            min="1"
+                                            [(ngModel)]="formPrecio"
+                                            name="adminPlatoPrecio">
+
+                                        <label class="form-label mt-3" for="admin-plato-imagen">Imagen (opcional)</label>
+                                        <input
+                                            id="admin-plato-imagen"
+                                            type="file"
+                                            class="form-control"
+                                            accept="image/*"
+                                            (change)="onImagenSeleccionada($event)">
+                                        <div class="form-text">
+                                            Puedes subir una imagen o escribir una URL/ruta debajo.
+                                        </div>
+                                        <input
+                                            type="text"
+                                            class="form-control mt-2"
+                                            placeholder="assets/img/polloPlancha.png"
+                                            [(ngModel)]="formImagen"
+                                            name="adminPlatoImagen">
+
+                                        <div *ngIf="imagenError" class="alert alert-warning mt-2 mb-0">
+                                            {{ imagenError }}
+                                        </div>
+
+                                        <img
+                                            *ngIf="formImagen"
+                                            [src]="formImagen"
+                                            alt="Vista previa"
+                                            class="admin-image-preview mt-3">
+
+                                        <div class="d-flex gap-2 mt-3">
+                                            <button class="btn btn-success flex-grow-1" (click)="guardarPlato()">
+                                                Guardar
+                                            </button>
+                                            <button class="btn btn-outline-secondary" *ngIf="formId" (click)="limpiarFormulario()">
+                                                Cancelar
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="modal fade" id="pedidoTelefonicoModal" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Registrar pedido telefónico</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <label class="form-label" for="pedido-cliente">Cliente</label>
+                                    <input
+                                        id="pedido-cliente"
+                                        type="text"
+                                        class="form-control"
+                                        [(ngModel)]="pedidoTelCliente">
+
+                                    <label class="form-label mt-3" for="pedido-telefono">Teléfono</label>
+                                    <input
+                                        id="pedido-telefono"
+                                        type="text"
+                                        class="form-control"
+                                        [(ngModel)]="pedidoTelTelefono">
+
+                                    <label class="form-label mt-3" for="pedido-detalle">Detalle</label>
+                                    <textarea
+                                        id="pedido-detalle"
+                                        rows="3"
+                                        class="form-control"
+                                        [(ngModel)]="pedidoTelDetalle"></textarea>
+
+                                    <label class="form-label mt-3" for="pedido-total">Total</label>
+                                    <input
+                                        id="pedido-total"
+                                        type="number"
+                                        class="form-control"
+                                        min="1"
+                                        [(ngModel)]="pedidoTelTotal">
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                                        Cancelar
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="btn btn-warning"
+                                        data-bs-dismiss="modal"
+                                        (click)="registrarPedidoTelefonico()">
+                                        Registrar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal fade" id="reservasModal" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Reservas de hoy</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div *ngIf="reservasCargando" class="d-flex align-items-center gap-2">
+                                        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                                        <span>Cargando reservas...</span>
+                                    </div>
+
+                                    <div *ngIf="!reservasCargando && reservasError" class="alert alert-warning border mb-0">
+                                        {{ reservasError }}
+                                        <div class="mt-2">
+                                            <button class="btn btn-sm btn-outline-dark" (click)="cargarReservas()">
+                                                Reintentar
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div *ngIf="!reservasCargando && !reservasError && reservasHoyList.length === 0" class="text-muted">
+                                        No hay reservas registradas.
+                                    </div>
+
+                                    <div *ngFor="let reserva of reservasHoyList" class="d-flex justify-content-between align-items-center border-bottom py-2">
+                                        <div>
+                                            <strong>{{ reserva.nombre }}</strong>
+                                            <div class="text-muted small">
+                                                {{ reserva.hora }} · {{ reserva.personas }} personas
+                                            </div>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            class="btn btn-sm"
+                                            [class.btn-success]="!reserva.confirmada"
+                                            [class.btn-outline-secondary]="reserva.confirmada"
+                                            (click)="confirmarReserva(reserva.id)">
+                                            {{ reserva.confirmada ? 'Confirmada' : 'Confirmar' }}
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                                        Cerrar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal fade" id="pedidosPendientesModal" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Pedidos pendientes</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div *ngIf="pedidosCargando" class="d-flex align-items-center gap-2">
+                                        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                                        <span>Cargando pedidos...</span>
+                                    </div>
+
+                                    <div *ngIf="!pedidosCargando && pedidosError" class="alert alert-warning border mb-0">
+                                        {{ pedidosError }}
+                                        <div class="mt-2">
+                                            <button class="btn btn-sm btn-outline-dark" (click)="cargarPedidos()">
+                                                Reintentar
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div *ngIf="!pedidosCargando && !pedidosError && pedidosPendientesVisibles.length === 0" class="text-muted">
+                                        No hay pedidos pendientes.
+                                    </div>
+
+                                        <div *ngFor="let pedido of pedidosPendientesVisibles" class="border-bottom py-2">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <strong>{{ pedido.cliente }}</strong>
+                                                    <div class="text-muted small">{{ pedido.detalle }}</div>
+                                                    <div class="text-muted small" *ngIf="pedido.metodoPago || pedido.mesa">
+                                                        {{ pedido.metodoPago || 'Sin método' }} · Mesa {{ pedido.mesa || '-' }}
+                                                    </div>
+                                                    <div class="text-muted small" *ngIf="pedido.incluyeBebida">
+                                                        Bebida: {{ pedido.bebidaTipo || 'Sin seleccionar' }} (x{{ pedido.bebidaCantidad || 1 }})
+                                                    </div>
+                                                </div>
+                                            <div class="text-end">
+                                                <div class="fw-bold">{{ pedido.total | currency:'PEN':'symbol':'1.2-2' }}</div>
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-sm btn-outline-success mt-2"
+                                                    [disabled]="procesandoPedidoId === pedido.id"
+                                                    (click)="marcarPedidoListo(pedido.id)">
+                                                    {{ procesandoPedidoId === pedido.id ? 'Procesando...' : 'Marcar listo' }}
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                                        Cerrar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal fade" id="mesasModal" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Estado de mesas</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div *ngIf="mesasCargando" class="d-flex align-items-center gap-2">
+                                        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                                        <span>Cargando mesas...</span>
+                                    </div>
+
+                                    <div *ngIf="!mesasCargando && mesasError" class="alert alert-warning border mb-0">
+                                        {{ mesasError }}
+                                        <div class="mt-2">
+                                            <button class="btn btn-sm btn-outline-dark" (click)="cargarMesas()">
+                                                Reintentar
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div *ngIf="!mesasCargando && !mesasError && mesasList.length === 0" class="text-muted">
+                                        No hay mesas registradas.
+                                    </div>
+
+                                    <div *ngFor="let mesa of mesasList" class="d-flex justify-content-between align-items-center border-bottom py-2">
+                                        <div>
+                                            <strong>Mesa {{ mesa.numero }}</strong>
+                                            <div class="text-muted small">
+                                                Capacidad {{ mesa.capacidad }} ·
+                                                <span
+                                                    class="badge"
+                                                    [class.bg-danger]="mesa.estado === 'ocupada'"
+                                                    [class.bg-success]="mesa.estado === 'libre'">
+                                                    {{ mesa.estado | uppercase }}
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            class="btn btn-sm"
+                                            [class.btn-outline-danger]="mesa.estado === 'ocupada'"
+                                            [class.btn-outline-success]="mesa.estado === 'libre'"
+                                            (click)="toggleMesaEstado(mesa)">
+                                            {{ mesa.estado === 'ocupada' ? 'Liberar' : 'Ocupar' }}
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                                        Cerrar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+</section>

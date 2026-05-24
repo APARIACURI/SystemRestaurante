@@ -1,0 +1,8 @@
+{
+  "platos": [
+    { "id": 1, "nombre": "Pollo a la Plancha", "precio": 15, "imagen": "assets/img/polloPlancha.png" },
+    { "id": 2, "nombre": "Estofado de Res", "precio": 17, "imagen": "assets/img/EstofadoDeRez.png" },
+    { "id": 3, "nombre": "Lomo Saltado", "precio": 18, "imagen": "assets/img/LomoSaltado.png" },
+    { "id": 4, "nombre": "Ají de Gallina", "precio": 16, "imagen": "assets/img/AjidePollo.png" }
+  ]
+}

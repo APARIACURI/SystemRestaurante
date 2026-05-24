@@ -1,0 +1,18 @@
+{
+  "/api/platos": "/platos",
+  "/api/platos/:id": "/platos/:id",
+  "/api/reservas": "/reservas",
+  "/api/reservas/:id": "/reservas/:id",
+  "/api/pedidos": "/pedidos",
+  "/api/pedidos/:id": "/pedidos/:id",
+  "/api/mesas": "/mesas",
+  "/api/mesas/:id": "/mesas/:id",
+  "/api/insumos": "/insumos",
+  "/api/insumos/:id": "/insumos/:id",
+  "/api/movimientos": "/movimientos",
+  "/api/movimientos/:id": "/movimientos/:id",
+  "/api/recetas": "/recetas",
+  "/api/recetas/:id": "/recetas/:id",
+  "/api/ordenes-compra": "/ordenesCompra",
+  "/api/ordenes-compra/:id": "/ordenesCompra/:id"
+}

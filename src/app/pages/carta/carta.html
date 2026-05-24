@@ -1,0 +1,170 @@
+<section class="carta-seccion py-5 bg-light">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-8">
+                <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+                    <h2 class="mb-2">Nuestra Carta</h2>
+                    <div class="btn-group" role="group">
+                        <button
+                            class="tab-btn btn btn-outline-secondary"
+                            [class.active]="tabActivo === 'dia'"
+                            (click)="cambiarTab('dia')">
+                            Menú del Día
+                        </button>
+                        <button
+                            class="tab-btn btn btn-outline-secondary"
+                            [class.active]="tabActivo === 'ejecutivo'"
+                            (click)="cambiarTab('ejecutivo')">
+                            Menú Ejecutivo
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-contenido">
+                    <div class="menu-tab" [class.active]="tabActivo === 'dia'">
+                        <div class="row g-4">
+                            <div class="col-md-6" *ngFor="let plato of platos">
+                                <div class="plato card h-100 shadow-sm border-0">
+                                    <img [src]="plato.imagen" class="plato-imagen card-img-bottom" [alt]="plato.nombre">
+                                    <div class="plato-info card-body">
+                                        <h3 class="h5">{{ plato.nombre | uppercase }}</h3>
+                                        <p class="precio fw-bold">{{ plato.precio | currency:'PEN':'symbol':'1.2-2' }}</p>
+                                    <button
+                                        class="btn btn-warning w-100"
+                                        (click)="agregarAlCarrito(plato.id, plato.nombre, plato.precio)">
+                                        Agregar al carrito
+                                    </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-tab" [class.active]="tabActivo === 'ejecutivo'">
+                        <div class="alert alert-light border mb-0">
+                            Menú ejecutivo en preparación.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+                <section class="delivery-seccion">
+                    <h2 class="h4 mb-3">Tu Pedido</h2>
+
+                    <div class="card shadow-sm mb-3">
+                        <div class="card-body">
+                            <h3 class="h5 mb-3">Gestión de pedidos</h3>
+                            <label class="form-label" for="cliente-nombre">Nombre del cliente</label>
+                            <input
+                                id="cliente-nombre"
+                                type="text"
+                                class="form-control"
+                                placeholder="Ej: Diego Perez"
+                                [(ngModel)]="clienteNombre"
+                                name="clienteNombre">
+
+                            <label class="form-label mt-3" for="mesa-select">Mesa</label>
+                            <select id="mesa-select" class="form-select" [(ngModel)]="mesa" name="mesa">
+                                <option value="">Selecciona una mesa</option>
+                                <option value="1">Mesa 1</option>
+                                <option value="2">Mesa 2</option>
+                                <option value="3">Mesa 3</option>
+                                <option value="4">Mesa 4</option>
+                                <option value="5">Mesa 5</option>
+                                <option value="6">Mesa 6</option>
+                                <option value="7">Mesa 7</option>
+                                <option value="8">Mesa 8</option>
+                                <option value="9">Mesa 9</option>
+                            </select>
+
+                            <label class="form-label mt-3" for="metodo-pago">Método de pago</label>
+                            <select id="metodo-pago" class="form-select" [(ngModel)]="metodoPago" name="metodoPago">
+                                <option value="efectivo">Efectivo</option>
+                                <option value="tarjeta">Tarjeta</option>
+                                <option value="yape">Yape/Plin</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="card shadow-sm mb-3 p-3">
+                        <div *ngIf="carrito.length === 0">
+                            <p class="mb-0">Tu carrito está vacío.</p>
+                        </div>
+
+                        <ul *ngIf="carrito.length > 0" class="list-group">
+                            <li
+                                *ngFor="let item of carrito; let i = index"
+                                class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>{{ item.nombre }}</span>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span>{{ item.precio | currency:'PEN':'symbol':'1.2-2' }}</span>
+                                    <button class="btn btn-sm btn-danger" (click)="eliminarDelCarrito(i)">
+                                        ✕
+                                    </button>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card shadow-sm mb-3">
+                        <div class="card-body">
+                            <div class="form-check form-switch">
+                                <input
+                                    class="form-check-input"
+                                    type="checkbox"
+                                    id="bebida-incluir"
+                                    [(ngModel)]="incluyeBebida"
+                                    name="incluyeBebida">
+                                <label class="form-check-label" for="bebida-incluir">Incluir bebida</label>
+                            </div>
+
+                            <div class="mt-3" *ngIf="incluyeBebida">
+                                <label class="form-label">Tipo de bebida</label>
+                                <select class="form-select" [(ngModel)]="tipoBebida" name="tipoBebida">
+                                    <option value="">Selecciona una bebida</option>
+                                    <option value="chicha">Chicha</option>
+                                    <option value="limonada">Limonada</option>
+                                    <option value="gaseosa">Gaseosa</option>
+                                </select>
+
+                                <label class="form-label mt-3">Cantidad</label>
+                                <input type="number" class="form-control" min="1" [(ngModel)]="cantidadBebida" name="cantidadBebida">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card shadow-sm mb-3">
+                        <div class="card-body d-flex justify-content-between align-items-center">
+                            <h3 class="h6 mb-0">Total: <span>{{ total | currency:'PEN':'symbol':'1.2-2' }}</span></h3>
+                            <button
+                                class="btn btn-warning"
+                                [disabled]="carrito.length === 0"
+                                (click)="finalizarPedido()">
+                                Finalizar Pedido
+                            </button>
+                        </div>
+                    </div>
+
+                    <div *ngIf="pedidoError" class="alert alert-warning">
+                        {{ pedidoError }}
+                    </div>
+
+                    <div *ngIf="pedidoGuardado" class="alert alert-success">
+                        Pedido registrado en administración.
+                    </div>
+
+                    <div class="card shadow-sm resumen-panel" *ngIf="resumenPedido">
+                        <div class="card-body">
+                            <h3 class="h6">Resumen del pedido</h3>
+                            <pre class="resumen-texto mb-0">
+{{ resumenPedido }}
+                            </pre>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</section>

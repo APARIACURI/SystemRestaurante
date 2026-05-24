@@ -7,7 +7,10 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:Segunda-Entrega": "node dist/Segunda-Entrega/server/server.mjs"
+    "serve:ssr:Segunda-Entrega": "node dist/Segunda-Entrega/server/server.mjs",
+    "json-server": "json-server --watch db.json --routes routes.json --port 3000",
+    "react:dev": "npm --prefix react-reservas run dev",
+    "react:build": "npm --prefix react-reservas run build"
   },
   "prettier": {
     "printWidth": 100,
@@ -32,6 +35,7 @@
     "@angular/platform-server": "^21.1.0",
     "@angular/router": "^21.1.0",
     "@angular/ssr": "^21.1.0",
+    "bootstrap": "^5.3.8",
     "express": "^5.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
@@ -44,6 +48,7 @@
     "@types/node": "^20.17.19",
     "jsdom": "^27.1.0",
     "typescript": "~5.9.2",
-    "vitest": "^4.0.8"
+    "vitest": "^4.0.8",
+    "json-server": "^0.17.4"
   }
 }

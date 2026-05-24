@@ -1,1 +1,208 @@
 /* You can add global styles to this file, and also import other style files */
+
+:root {
+    /* === COLORES PRINCIPALES === */
+    --color-primario: #a79090;      /* rojo restaurante */
+    --color-secundario: #f77f00;    /* naranja */
+    --color-fondo: #f8f9fa;
+    --color-texto: #332828;
+    --color-nav: #ffffff;
+
+    /* === TIPOGRAFÍA === */
+    --fuente-principal: 'Poppins', sans-serif;
+    --tamano-titulo: 2.5rem;
+    --tamano-subtitulo: 1.5rem;
+    --tamano-parrafo: 1rem;
+
+    /* === ESPACIADOS === */
+    --padding-seccion: 10px;
+    --padding-contenedor: 20px;
+
+    /* === SOMBRAS === */
+    --sombra-suave: 0 2px 10px rgba(0,0,0,0.1);
+
+    /* === BREAKPOINTS RESPONSIVE === */
+    --mobile: 480px;
+    --tablet: 768px;
+    --laptop: 1024px;
+}
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--fuente-principal);
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.btn-warning {
+    background-color: var(--color-secundario);
+    border-color: var(--color-secundario);
+    color: #fff;
+}
+
+.btn-warning:hover,
+.btn-warning:focus {
+    background-color: #c96b00;
+    border-color: #c96b00;
+    color: #fff;
+}
+
+
+
+
+
+
+
+
+.delivery-seccion h2 {
+    color: var(--color-texto);
+}
+
+.carrito-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.carrito-item:last-child {
+    border-bottom: none;
+}
+
+.resumen-panel {
+    display: block;
+}
+
+.resumen-texto {
+    white-space: pre-wrap;
+    background: #f9f9f9;
+    border-radius: 8px;
+    padding: 12px;
+    min-height: 120px;
+}
+
+
+
+
+
+
+header.navbar {
+    background-color: var(--color-primario);
+    box-shadow: var(--sombra-suave);
+}
+
+.logo-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.navbar-nav .nav-link {
+    color: var(--color-nav);
+    font-weight: 600;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus {
+    color: #000;
+}
+
+
+
+
+
+
+
+#hero {
+    background-image: url('/assets/img/Hero-fondo.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 70vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    padding: 80px 0;
+}
+
+#hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(7, 6, 6, 0.55);
+    z-index: 0;
+}
+
+#hero .container {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content {
+    max-width: 560px;
+}
+
+.hero-content h1 {
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    max-width: 480px;
+    opacity: 0.9;
+}
+
+
+
+
+
+
+
+.carta-seccion h2 {
+    color: var(--color-texto);
+}
+
+.menu-contenido {
+    margin-top: 20px;
+}
+
+.menu-tab {
+    display: none;
+}
+
+.menu-tab.active {
+    display: block;
+}
+
+.plato {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.plato-info h3 {
+    color: var(--color-primario);
+    margin-bottom: 10px;
+}
+
+.ingredientes {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    color: #444;
+}
+
+.precio {
+    font-size: 1rem;
+}
+
+.plato-imagen {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
